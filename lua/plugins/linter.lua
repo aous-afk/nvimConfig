@@ -15,11 +15,15 @@ return {
 			dockerfile = { "hadolint" },
 			sh = { "shellcheck" },
 			c = { "clangtidy" },
-			-- cpp = { "clangtidy" },
+			yaml = { "yamllint" },
+			["yaml.ansible"] = { "ansible_lint" }, -- Only for Ansible files
+			-- yaml = {"ansible-lint"}
+			cpp = { "clangtidy" },
 		}
-
 		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
-
+		lint.linters.ansible_lint.cwd = function()
+			return vim.fn.getcwd() -- or vim.fs.root(0, ".git") to always use project root regardless of nvim's cwd
+		end
 		vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
 			group = lint_augroup,
 			callback = function()

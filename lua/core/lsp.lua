@@ -9,8 +9,8 @@ vim.lsp.enable({
 	"ts_ls",
 	"yamlls",
 	"cssls",
-	"csharp_ls",
 	"clangd",
+	"postgres_lsp"
 })
 
 vim.diagnostic.config({

@@ -1,41 +1,42 @@
 return {
 	{
-		"stevearc/conform.nvim",
-	dependencies = {
 		"williamboman/mason.nvim",
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		"Decodetalkers/csharpls-extended-lsp.nvim",
-	},
-	config = function()
-		require('mason').setup({
-			ui = {
-				icons = {
-					package_installed = "✓",
-					package_pending = "➜",
-					package_uninstalled = "✗",
+
+		dependencies = {
+			"stevearc/conform.nvim",
+			"WhoIsSethDaniel/mason-tool-installer.nvim",
+			"Decodetalkers/csharpls-extended-lsp.nvim",
+		},
+		config = function()
+			require('mason').setup({
+				ui = {
+					icons = {
+						package_installed = "✓",
+						package_pending = "➜",
+						package_uninstalled = "✗",
+					},
 				},
-			},
-		})
-		require('mason-tool-installer').setup {
-			ensure_installed = {
+			})
+			require('mason-tool-installer').setup {
+				ensure_installed = {
 
-				{ 'bash-language-server', auto_update = true },
-				{ 'gopls',                condition = function() return vim.fn.executable('go') == 1 end },
-				'lua-language-server',
-				'vim-language-server',
-				'sonarlint-language-server',
-				'angular-language-server',
-				'shellcheck'
-			},
+					{ 'bash-language-server', auto_update = true },
+					{ 'gopls',                condition = function() return vim.fn.executable('go') == 1 end },
+					'lua-language-server',
+					'vim-language-server',
+					'sonarlint-language-server',
+					'angular-language-server',
+					'shellcheck'
+				},
 
-			integrations = {
-				['mason-nvim-dap'] = true,
-				['nvim-lint'] = true
-			},
-		}
-		require("csharpls_extended").buf_read_cmd_bind()
-	end
-},
+				integrations = {
+					['mason-nvim-dap'] = true,
+					['nvim-lint'] = true
+				},
+			}
+			require("csharpls_extended").buf_read_cmd_bind()
+		end
+	},
 	{
 		"stevearc/conform.nvim",
 		event = { "BufWritePre" },

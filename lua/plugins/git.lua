@@ -109,8 +109,40 @@ return {
 						gitsigns.diffthis '@'
 					end, { desc = 'git [D]iff against last commit' })
 					-- Toggles
-					map('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = '[T]oggle git show [b]lame line' })
-					map('n', '<leader>tD', gitsigns.preview_hunk_inline, { desc = '[T]oggle git show [D]eleted' })
+					map('n', '<leader>gsB', gitsigns.toggle_current_line_blame, { desc = 'Toggle git show [b]lame line' })
+					map('n', '<leader>gsD', gitsigns.preview_hunk_inline, { desc = 'Toggle git show [D]eleted' })
+					vim.keymap.set(
+						'n',
+						'<leader>gsP',
+						function ()
+							for _, win in ipairs(vim.api.nvim_list_wins()) do
+								local buf = vim.api.nvim_win_get_buf(win)
+
+								if buf and vim.bo[buf].filetype == 'gitsigns-blame' then
+									if not pcall(vim.api.nvim_win_close, win, true) then
+
+										pcall(vim.api.nvim_buf_delete, buf, {})
+									end
+
+									return
+								end
+
+							end
+
+							local cur_win = vim.api.nvim_get_current_win()
+
+							require('gitsigns').blame()
+
+							-- Switch focus back to the original window
+							if vim.api.nvim_get_current_win() ~= cur_win then
+								vim.api.nvim_set_current_win(cur_win)
+							end
+						end,
+						{
+							desc   = 'Toggle blame',
+							buffer = bufnr,
+						}
+					)
 				end,
 			}
 		end,

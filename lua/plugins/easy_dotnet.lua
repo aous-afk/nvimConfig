@@ -18,14 +18,15 @@ return
 					auto_refresh_codelens = true,
 				},
 				debugger = {
-				    bin_path = '/usr/bin/netcoredbg',
-				    console = "internalConsole",
-				    apply_value_converters = true,
-				    auto_register_dap = true,
-				    mappings = {
-				        open_variable_viewer = { lhs = "M", desc = "open variable viewer" },
-				    },
+					bin_path = '/usr/bin/netcoredbg',
+					console = "internalConsole",
+					apply_value_converters = true,
+					auto_register_dap = true,
+					mappings = {
+						open_variable_viewer = { lhs = "M", desc = "open variable viewer" },
+					},
 				},
+				name = 'easy-dotnet',
 				---@type TestRunnerOptions
 				test_runner = {
 					auto_start_testrunner = true,
@@ -73,6 +74,21 @@ return
 						prefix = "sln" -- "sln" | "none"
 					}
 				},
+				---@param action "test" | "restore" | "build" | "run"
+				terminal = function(path, action, args)
+					args = args or ""
+					local commands = {
+						run = function() return string.format("dotnet run --project %s %s", path, args) end,
+						test = function() return string.format("dotnet test %s %s", path, args) end,
+						restore = function() return string.format("dotnet restore %s %s", path, args) end,
+						build = function() return string.format("dotnet build %s %s", path, args) end,
+						watch = function() return string.format("dotnet watch --project %s %s", path, args) end,
+					}
+					local command = commands[action]()
+					if require("easy-dotnet.extensions").isWindows() == true then command = command .. "\r" end
+					vim.cmd("vsplit")
+					vim.cmd("term " .. command)
+				end,
 				csproj_mappings = true,
 				fsproj_mappings = true,
 				auto_bootstrap_namespace = {
@@ -97,5 +113,23 @@ return
 					setqflist = false,
 				},
 			})
+			vim.keymap.set("n", "<C-p>", function()
+				dotnet.run_project()
+			end)
+
+			vim.lsp.codelens.display = function(lenses, bufnr, client_id)
+				if not lenses or #lenses == 0 then return end
+				local namespace = vim.lsp.codelens._namespace
+				vim.api.nvim_buf_clear_namespace(bufnr, namespace, 0, -1)
+				for _, lens in ipairs(lenses) do
+					if lens.command then
+						local line = lens.range.start.line
+						vim.api.nvim_buf_set_extmark(bufnr, namespace, line, 0, {
+							virt_text = { { lens.command.title, "LspCodeLens" } },
+							virt_text_pos = "eol",
+						})
+					end
+				end
+			end
 		end
 	}

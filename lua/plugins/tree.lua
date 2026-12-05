@@ -26,13 +26,15 @@ return{
 			},
 			git = {
 				enable = true,
+				timeout = 5000,
 			},
 			sort = {
 				sorter = "case_sensitive",
 			},
 			view = {
-				width = 45,
-				relativenumber = true
+				width = 60,
+				relativenumber = true,
+				side = 'right'
 			},
 			on_attach = function(bufnr)
 				local api = require('nvim-tree.api')

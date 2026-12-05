@@ -63,7 +63,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end
 
 		if client and client:supports_method('textDocument/signatureHelp') then
-			map("<C-;>" ,vim.lsp.buf.signature_help, "Open Signature Help")
+			map("<C-s>" ,vim.lsp.buf.signature_help, "Open Signature Help")
 		end
 
 		if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then

@@ -55,8 +55,11 @@ return {
 						return
 					end
 
-					pcall(vim.treesitter.start)
-					vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					-- treesitter indent: only if a parser started, and not for C# (indents badly)
+					local no_indent = { "cs" }
+					if pcall(vim.treesitter.start) and not vim.list_contains(no_indent, ft) then
+						vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					end
 				end,
 			})
 

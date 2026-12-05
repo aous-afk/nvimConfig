@@ -90,7 +90,6 @@ return {
 			}),
 			sources = cmp.config.sources({
 				{ name = 'nvim_lsp' },
-				{ name = 'easy-dotnet' },
 				{ name = 'luasnip' },
 				{ name = 'path'	},
 			},
@@ -107,6 +106,11 @@ return {
 					})[entry.source.name]
 					return vim_item
 				end,
+			},
+			view = {
+				docs = {
+					auto_open = true,
+				},
 			},
 		})
 		cmp.setup.cmdline(':', {

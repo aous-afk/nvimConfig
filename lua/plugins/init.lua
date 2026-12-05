@@ -55,20 +55,104 @@ return {
 		end,
 	},
 	{
-		"github/copilot.vim",
+		"aous-afk/chronos.nvim",
+		lazy = false, -- load at startup
+		opts = {
+			-- default_project = "Work",
+			-- bartib_bin = "bartib",
+			-- task_bin = "task",
 
+			-- Optional: seed additional projects (merged into project cache)
+			projects = nil, -- { "backend", "frontend", "Home.Kitchen" }
+
+			-- Optional: keymap installer (opt-in)
+			-- If nil, Chronos does not install any keymaps.
+			-- keymaps = nil,
+			-- or
+			keymaps = {
+				enabled = true,
+				-- prefix = "m",
+				-- overrides = {
+				-- 	ts = { "n", "ms", function() require("chronos.actions").time_start_prompt() end, "Start time tracking" },
+				-- },
+				-- disable = { "pr" },
+			},
+
+		}
+
+	},
+	{
+		"iamkarasik/sonarqube.nvim",
 		config = function()
-			vim.keymap.set("i", '<C-Tab>', 'copilot#Accept("\\<CR>")', {
-				expr = true,
-				replace_keycodes = false,
-				desc = "Accept Copilot suggestion"
+			require("sonarqube").setup({
+				scss = {
+					enabled = true
+				}
 			})
-			vim.g.copilot_no_tab_map = true
-			vim.keymap.set('i', '<C-A>', '<Plug>(copilot-accept-word)',
-				{ desc = "Accept Copilot suggestion word by word" })
 		end
 	},
 	{
-		"CopilotC-Nvim/CopilotChat.nvim"
-	}
+		"mr-u0b0dy/crazy-coverage.nvim",
+		config = function()
+			require("crazy-coverage").setup({
+				coverage_dirs = {
+					"build/coverage",
+					".coverage",
+					"coverage",
+					".",
+				},
+				project_markers = {
+					".git",
+					"*.sln",
+					"*.csproj",
+					"CMakeLists.txt",
+					"Makefile",
+				},
+				-- summary = {
+				-- 	max_files = 100,
+				-- 	max_height = 60,
+				-- }
+				summary = {
+					max_files = 200,
+					max_height = 200,
+					max_width = 200,
+					show_files = true,
+				}
+				-- summary = {
+				-- 	-- height = 40, -- increase this
+				-- 	max_files = 100,
+				-- }
+			})
+		end,
+	},
+{
+  "hat0uma/csvview.nvim",
+  ---@module "csvview"
+
+  ---@type CsvView.Options
+  opts = {
+    parser = { comments = { "#", "//" } },
+    keymaps = {
+
+      -- Text objects for selecting fields
+      textobject_field_inner = { "if", mode = { "o", "x" } },
+      textobject_field_outer = { "af", mode = { "o", "x" } },
+      -- Excel-like navigation:
+      -- Use <Tab> and <S-Tab> to move horizontally between fields.
+
+      -- Use <Enter> and <S-Enter> to move vertically between rows and place the cursor at the end of the field.
+      -- Note: In terminals, you may need to enable CSI-u mode to use <S-Tab> and <S-Enter>.
+
+      jump_next_field_end = { "<Tab>", mode = { "n", "v" } },
+
+      jump_prev_field_end = { "<S-Tab>", mode = { "n", "v" } },
+      jump_next_row = { "<Enter>", mode = { "n", "v" } },
+      jump_prev_row = { "<S-Enter>", mode = { "n", "v" } },
+    },
+  },
+  cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
+},
+{
+"mfussenegger/nvim-ansible"
+}
 }

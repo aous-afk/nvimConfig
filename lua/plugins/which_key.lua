@@ -52,6 +52,10 @@ return {
 			{
 				mode = { "n" },
 				{ "gs", group = "vim LSP" },
+				{ "<leader>m", group = "Management" },
+				{ "<leader>mk", group = "Task" },
+				{ "<leader>mp", group = "Project" },
+				{ "<leader>mt", group = "Time" },
 			}
 		})
 	end

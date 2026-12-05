@@ -41,7 +41,7 @@ return {
 			-- CSharp
 			dap.adapters.coreclr = {
 				type = 'executable',
-				command = '/usr/local/bin/netcoredbg/netcoredbg',
+				command = '/usr/bin/netcoredbg',
 				args = {'--interpreter=vscode'}
 			}
 			require("plugins.dap_utils.dotnet").setup_adapter(dap)

@@ -75,7 +75,6 @@ end
 function M.setup_adapter(dap)
 	require('nvim-treesitter.parsers')['dap-repl'] = {
 		install_info = {
-
 			url = "https://github.com/LiadOz/nvim-dap-repl-highlights.git",
 			branch = 'master',
 			queries = 'queries/dap_repl',
@@ -96,9 +95,12 @@ function M.setup_adapter(dap)
 			end,
 			env = {
 				DOTNET_ENVIRONMENT = "Development",
-				ASPNETCORE_ENVIRONMENT = "Development"
+				ASPNETCORE_ENVIRONMENT = "Development",
+				OTEL_EXPORTER_OTLP_ENDPOINT= "http://localhost:4318",
+				OTEL_TRACES_EXPORTER = "otlp",
+				OTEL_EXPORTER_OTLP_PROTOCOL = "http/protobuf"
 			},
-			repl_lang = "dap_repl"
+			repl_lang = "c_sharp",
 		},
 
 		{
@@ -116,9 +118,36 @@ function M.setup_adapter(dap)
 			env = {
 				DOTNET_ENVIRONMENT = "Development",
 				ASPNETCORE_ENVIRONMENT = "Development",
+				OTEL_EXPORTER_OTLP_ENDPOINT= "http://localhost:4318",
+				OTEL_TRACES_EXPORTER = "otlp",
+				OTEL_EXPORTER_OTLP_PROTOCOL = "http/protobuf"
 			},
 			repl_lang = "c_sharp",
-		}}
+		},
+
+		{
+			type = "coreclr",
+			name = "launch - netcoredbg (prompt args - interactive)",
+			request = "launch",
+			cwd = "${workspaceFolder}",
+			program = function ()
+				return M.debug_startup()
+			end,
+			args = function()
+				return get_args()
+			end,
+			env = {
+				DOTNET_ENVIRONMENT = "Development",
+				ASPNETCORE_ENVIRONMENT = "Development",
+				OTEL_EXPORTER_OTLP_ENDPOINT= "http://localhost:4318",
+				OTEL_TRACES_EXPORTER = "otlp",
+				OTEL_EXPORTER_OTLP_PROTOCOL = "http/protobuf"
+			},
+			repl_lang = "c_sharp",
+			console = "integratedTerminal",
+		},
+
+	}
 end
 
 

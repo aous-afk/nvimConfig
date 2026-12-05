@@ -22,6 +22,7 @@ vim.keymap.set('n', '<leader>sW', builtin.grep_string, { desc = '[S]earch curren
 vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[S]earch by [G]rep' })
 vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[S]earch [D]iagnostics' })
 vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
+vim.keymap.set('n', '<leader>st', '<cmd>NvimTreeFindFile<CR>', { desc = 'Find current file in NvimTree' })
 vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
 
 vim.keymap.set("n", "<leader>y", function()
@@ -30,18 +31,6 @@ end, { desc = "Neoclip: Clipboard History" })
 
 vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
 vim.keymap.set('n', '<C-p>', builtin.git_files, {desc = "Git Files"})
-vim.keymap.set('n', '<leader>pws', function()
-
-local word = vim.fn.expand("<cword>")
-	builtin.grep_string({ search = word })
-end, {desc = "Grep cword"})
-vim.keymap.set('n', '<leader>pWs', function()
-	local word = vim.fn.expand("<cWORD>")
-	builtin.grep_string({ search = word })
-end, {desc = "Grep cWORD"})
-vim.keymap.set('n', '<leader>ps', function()
-	builtin.grep_string({ search = vim.fn.input("Grep > ") })
-end, {desc = "Grep String"})
 
 vim.api.nvim_set_keymap('n', '<C-b>', '<cmd>DotnetBuild<CR> G', { noremap = true, silent = true })
 
@@ -55,6 +44,11 @@ vim.keymap.set("n", '<leader>vt', ':split +terminal<CR>', {desc = 'open terminal
 --easy dotnet keymap s and l are from trouble
 local dotnet = require("easy-dotnet")
 local diagnostics = require("easy-dotnet.actions.diagnostics")
+
+-- Project view
+vim.keymap.set("n", "<leader>cv", function()
+    vim.cmd("Dotnet project view")
+end, { desc = "Project view" })
 
 -- Diagnostics
 vim.keymap.set("n", "<leader>cda", function()
@@ -126,4 +120,18 @@ vim.keymap.set("n", "<leader>ced", function()
 end, { desc = "EF: Drop database (confirm)" })
 --#endregion
 
-vim.keymap.set("i", "<C-s>", "<cmd>write<CR>", { desc = "Save file" })
+-- Chronos keymaps (Management <leader>m)
+-- Time management
+map("n", "<leader>mc", "<cmd>Chronos<CR>", { silent = true, desc = "Dashboard" })
+
+-- PR description generator: only where the script is installed
+local pr_script = vim.fn.expand("~/.local/bin/pr_gen/pull-request.clj")
+if vim.fn.filereadable(pr_script) == 1 then
+  vim.keymap.set("n", "<leader>mpd", function()
+    require("features.pr_desc_float").run({
+      "zsh",
+      "-lc",
+      "bb " .. vim.fn.shellescape(pr_script) .. " --print; read -n 1",
+    })
+  end, { desc = "PR desc: run script" })
+end

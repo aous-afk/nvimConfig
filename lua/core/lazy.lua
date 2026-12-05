@@ -19,6 +19,7 @@ vim.opt.rtp:prepend(lazypath)
 -- spec = "lua.plugins"
 -- })
 require("lazy").setup({ import = "plugins" }, {
+	concurrency = 4,
     install = {
         missing = true,
         colorscheme = { "habamax" }
@@ -32,7 +33,7 @@ require("lazy").setup({ import = "plugins" }, {
         notify = false,
     },
     ui = {
-        -- border = "rounded"
+        border = "rounded"
     },
     performance = {
         rtp = {
